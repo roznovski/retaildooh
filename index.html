@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retail DOOH — найближче медіа до покупця</title>
+<meta name="description" content="Медійна агенція з продажу цифрового інвентаря лідерів українського ритейлу. Екрани, радіо та програматик у точках продажу.">
+<meta name="theme-color" content="#030712">
+<link rel="icon" href="assets/brand/dooh-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=75">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script>try{if(sessionStorage.rd3)document.documentElement.classList.add("no-loader")}catch(e){}</script>
+</head>
+<body class="is-loading" data-page="home">
+<div class="pt" aria-hidden="true"><div class="pt__in"><svg class="pt__mark" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><g class="pt__g"><path d="M26 15C29.4942 15 32.6079 16.6292 34.6228 19.1695C35.6413 18.8584 36.6926 18.6104 37.7752 18.4242C35.2834 14.5592 30.9406 12 26 12C18.268 12 12 18.268 12 26C12 30.9415 14.5601 35.285 18.4263 37.7766C18.6636 36.6625 18.922 35.6289 19.2142 34.6582C16.6484 32.6444 15 29.5147 15 26C15 19.9249 19.9249 15 26 15Z" fill="#5D67FB"/></g><g class="pt__g"><path d="M52 26C52 40.3594 40.3594 52 26 52C11.6406 52 0 40.3594 0 26C0 11.6406 11.6406 0 26 0C40.3594 0 52 11.6406 52 26ZM49 26C49 38.7025 38.7025 49 26 49C13.2975 49 3 38.7025 3 26C3 13.2975 13.2975 3 26 3C38.7025 3 49 13.2975 49 26Z" fill-rule="evenodd" clip-rule="evenodd" fill="#5D67FB"/></g><g class="pt__g"><path d="M26 6C34.2122 6 41.2683 10.9495 44.3481 18.0282C43.2177 17.9833 42.1121 17.9919 41.0329 18.0547C38.1805 12.6691 32.5188 9 26 9C16.6112 9 9 16.6112 9 26C9 32.5051 12.6538 38.1569 18.021 41.015C17.9577 42.3002 18.0357 43.4469 18.2774 44.4545C11.0659 41.4332 6 34.3082 6 26C6 14.9543 14.9543 6 26 6Z" fill="#76C048"/></g><g class="pt__g"><path d="M26 19C27.7935 19 29.4294 19.6745 30.668 20.7837C29.7126 21.2828 28.7948 21.8505 27.9164 22.4881C27.3474 22.1769 26.6943 22 26 22C23.7909 22 22 23.7909 22 26C22 26.6972 22.1784 27.3528 22.492 27.9235C21.8701 28.7702 21.313 29.6586 20.8147 30.6255L20.7895 30.6745C19.6769 29.4352 19 27.7966 19 26C19 22.134 22.134 19 26 19Z" fill="#76C048"/></g><g class="pt__g"><path d="M44.782 21.0525C37.456 20.643 31.5755 22.6273 27.2374 27.0171C23.9909 30.2995 22.4482 33.1232 21.2944 38.7165C20.1627 45.5534 22.576 45.9725 23.7633 45.9945C30.5094 46.1193 35.9661 44.1201 40.0546 39.9833C44.3927 35.5935 46.3523 29.644 45.9482 22.2311C45.9121 21.5952 45.4111 21.0875 44.782 21.0525ZM38.3068 38.2154C35.0643 41.4965 30.8264 43.2528 25.534 43.4758L33.0374 35.8832C33.5203 35.3955 33.5203 34.6031 33.0374 34.1153C32.5544 33.6276 31.7726 33.6276 31.2896 34.1153L23.7863 41.7079C24.0064 36.3526 25.7426 32.0644 28.9851 28.7833C32.5807 25.146 37.4001 23.3814 43.5237 23.5046C43.6453 29.7006 41.9025 34.5781 38.3068 38.2154Z" fill-rule="evenodd" clip-rule="evenodd" fill="#76C048"/></g><circle class="pt__spin" cx="26" cy="26" r="24.5"/></svg></div></div>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader__grid"></div>
+  <div class="loader__top mono"><span>Retail DOOH</span><span>Ефір завантажується</span></div>
+  <div class="loader__center"><img class="loader__logo" src="assets/brand/dooh-v.svg?v=2" alt=""></div>
+  <div class="loader__row"><div class="loader__count"><span id="loaderCount">000</span><i>%</i></div></div>
+  <div class="loader__bar"><i id="loaderBar"></i></div>
+  <div class="loader__bottom mono"><span>Група компаній Identity Invest</span><span>UA · 2026</span></div>
+</div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="city-labels" id="cityLabels" aria-hidden="true"></div>
+<a href="#top" class="totop is-hidden" aria-label="Нагору" data-cursor="Нагору"><i class="hi" data-i="arrowR"></i></a>
+<div class="map-legend map-legend--fixed mono" id="mapLegend" aria-hidden="true"><span><i class="dot dot--green"></i>Хаби мереж</span><span><i class="dot"></i>Охоплення</span><span id="mapFocus">Фокус: вся Україна</span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="city-labels" id="cityLabels" aria-hidden="true"></div>
+<a href="#top" class="totop is-hidden" aria-label="Нагору" data-cursor="Нагору"><i class="hi" data-i="arrowR"></i></a>
+<div class="map-legend map-legend--fixed mono" id="mapLegend" aria-hidden="true"><span><i class="dot dot--green"></i>Хаби мереж</span><span><i class="dot"></i>Охоплення</span><span id="mapFocus">Фокус: вся Україна</span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="nav">
+  <a href="./" class="nav__logo" aria-label="Retail DOOH — на головну"><img src="assets/brand/dooh-h.svg?v=2" alt="Retail DOOH" width="230" height="56"></a>
+  <nav class="nav__pill" aria-label="Розділи">
+    <a href="./" class="is-active" aria-current="page">Головна</a>
+    <a href="retail-dooh/">Чому Retail DOOH</a>
+    <a href="clients/">Клієнти</a>
+    <a href="prices/">Ціни</a>
+    <a href="home-media/">Медіа біля дому</a>
+    <a href="pdooh/">pDOOH</a>
+    <a href="charity/">Благодійність</a>
+    <a href="blog/">Блог</a>
+  </nav>
+  <a href="#contact" class="btn btn--ghost nav__cta" data-cursor="Написати"><span class="live-dot"></span>Обговорити кампанію</a>
+  <button class="nav__burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu">
+  <a href="./" class="is-active" aria-current="page">Головна</a><a href="retail-dooh/">Чому Retail DOOH</a><a href="clients/">Клієнти</a><a href="prices/">Ціни</a><a href="home-media/">Медіа біля дому</a><a href="pdooh/">pDOOH</a><a href="charity/">Благодійність</a><a href="blog/">Блог</a><a href="#contact">Контакти</a>
+  <a class="menu__tel" href="tel:+380442297777">+38 044 229 7777</a>
+</div>
+
+<main id="top">
+
+<section class="hero hero--touch">
+  <canvas class="touch__gl" id="touchGl" aria-hidden="true"></canvas>
+  <img class="touch__real" id="touchReal" src="assets/hands/god.webp?v=1" alt="" aria-hidden="true" onerror="this.remove()">
+  <div class="touch__center">
+    <button type="button" class="touch__play" id="touchPlay" data-video="bX6x-TPV8uQ" data-cursor="Play" aria-label="Дивитись відео про Retail DOOH">
+      <span class="touch__halo" aria-hidden="true"></span>
+      <i class="hi" data-i="play"></i>
+    </button>
+    <p class="touch__cap mono reveal-fade">Про нас</p>
+  </div>
+  <h1 class="hero__title" data-split>
+    <span class="line">Найближче</span>
+    <span class="line">медіа до</span>
+    <span class="line"><em>покупця</em></span>
+  </h1>
+  <div class="hero__aside reveal-fade">
+    <p>Медійна агенція з продажу цифрового інвентаря лідерів українського ритейлу. Ваш бренд — на екранах і в ефірі там, де людина вже обирає.</p>
+    <a href="prices/" class="btn btn--green" data-cursor="Дивитись">Обрати мережу <i class="hi" data-i="arrowR"></i></a>
+  </div>
+</section>
+
+<div class="marquee" aria-label="Наші медіамережі">
+  <div class="marquee__track">
+    <span>Епіцентр Ритейл Медіа</span><b>✦</b><span>WOG radio</span><b>✦</b><span>SOCAR radio</span><b>✦</b><span>WOG KAVOMAT</span><b>✦</b><span>DriverConnect Media Network</span><b>✦</b><span>Медіа біля дому</span><b>✦</b><span>Аптечні мережі</span><b>✦</b><span>UNIT.City</span><b>✦</b><span>ТРЦ Gulliver</span><b>✦</b><span>ТРЦ Проспект</span><b>✦</b><span>ТРЦ РАЙON</span><b>✦</b><span>Злата Плаза</span><b>✦</b>
+  </div>
+</div>
+
+<section class="manifesto" id="about">
+  <div class="label mono">Що таке Retail DOOH</div>
+  <p class="manifesto__text" data-scrub>
+    Retail DOOH поєднує ритейл із цифровою рекламою поза домом. <mark>70–90 %</mark> споживчих витрат у світі все ще відбуваються офлайн. Тому ми ставимо ваше повідомлення туди, де народжується рішення — біля полиці, каси та паливної колонки. Єдиний цифровий канал, що <mark>скорочує відстань</mark> між товаром і клієнтом.
+  </p>
+  <div class="pillars">
+    <article class="pillar is-on" style="--c:var(--green)" tabindex="0">
+      <span class="pillar__glow" aria-hidden="true"></span>
+      <span class="pillar__big" aria-hidden="true"><i class="hi" data-i="target"></i></span>
+      <span class="pillar__n mono">01</span>
+      <span class="pillar__ico"><i class="hi" data-i="target"></i></span>
+      <span class="pillar__v" aria-hidden="true">Стратегія</span>
+      <div class="pillar__body"><h3 class="pillar__t">Стратегія</h3><p class="pillar__p">Надати ринку ефективну альтернативу традиційним медіакомунікаціям в Out of Home.</p></div>
+      <span class="pillar__bar" aria-hidden="true"><i></i></span>
+    </article>
+    <article class="pillar" style="--c:var(--sky)" tabindex="0">
+      <span class="pillar__glow" aria-hidden="true"></span>
+      <span class="pillar__big" aria-hidden="true"><i class="hi" data-i="leaf"></i></span>
+      <span class="pillar__n mono">02</span>
+      <span class="pillar__ico"><i class="hi" data-i="leaf"></i></span>
+      <span class="pillar__v" aria-hidden="true">Місія</span>
+      <div class="pillar__body"><h3 class="pillar__t">Місія</h3><p class="pillar__p">Ефективні маркетингові комунікації з ECO-friendly технологіями.</p></div>
+      <span class="pillar__bar" aria-hidden="true"><i></i></span>
+    </article>
+    <article class="pillar" style="--c:var(--yellow)" tabindex="0">
+      <span class="pillar__glow" aria-hidden="true"></span>
+      <span class="pillar__big" aria-hidden="true"><i class="hi" data-i="sparkles"></i></span>
+      <span class="pillar__n mono">03</span>
+      <span class="pillar__ico"><i class="hi" data-i="sparkles"></i></span>
+      <span class="pillar__v" aria-hidden="true">Переваги</span>
+      <div class="pillar__body"><h3 class="pillar__t">Переваги</h3><div class="pillar__chips"><span>Індивідуальне медіаповідомлення</span><span>Економічно активна аудиторія</span><span>Лідери українського ритейлу</span></div></div>
+      <span class="pillar__bar" aria-hidden="true"><i></i></span>
+    </article>
+    <article class="pillar" style="--c:var(--pink)" tabindex="0">
+      <span class="pillar__glow" aria-hidden="true"></span>
+      <span class="pillar__big" aria-hidden="true"><i class="hi" data-i="shield"></i></span>
+      <span class="pillar__n mono">04</span>
+      <span class="pillar__ico"><i class="hi" data-i="shield"></i></span>
+      <span class="pillar__v" aria-hidden="true">Принципи</span>
+      <div class="pillar__body"><h3 class="pillar__t">Принципи</h3><div class="pillar__chips"><span>Чесність</span><span>Професіоналізм</span><span>Клієнтоорієнтованість</span><span>Договороспроможність</span></div></div>
+      <span class="pillar__bar" aria-hidden="true"><i></i></span>
+    </article>
+  </div>
+</section>
+
+<section class="reel" id="reel" aria-label="Відео-презентація">
+  <div class="reel__pin">
+    <div class="reel__frame" id="reelFrame">
+      <div class="reel__video" id="reelVideo" data-yt="L1fVlarucyw" style="background-image:url(https://i.ytimg.com/vi/L1fVlarucyw/maxresdefault.jpg)"></div>
+      <div class="reel__shade"></div>
+      <div class="reel__ui">
+        <h2 class="reel__title">Найбільша медіаагенція<br>в ритейлі</h2>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reach" id="reach">
+  <div class="reach__head">
+    <div class="label mono">Наша мережа</div>
+    <h2 class="h2" data-split><span class="line">Охоплення</span><span class="line"><em>щодня</em></span></h2>
+  </div>
+  <div class="reach__grid">
+    <div class="rcell"><b><span data-count="1000">0</span></b><span>локацій</span><i></i></div>
+    <div class="rcell"><b><span data-count="870" data-k>0</span><small> 000</small></b><span>споживачів</span><i></i></div>
+    <div class="rcell"><b><span data-count="300">0</span></b><span>населених пунктів</span><i></i></div>
+    <div class="rcell"><b><span data-count="520" data-k>0</span><small> 000</small></b><span>слухачів радіо</span><i></i></div>
+    <div class="rcell"><b><span data-count="2100">0</span></b><span>екранів та дисплеїв</span><i></i></div>
+    <div class="rcell"><b><span data-count="570" data-k>0</span><small> 000</small></b><span>активних водіїв</span><i></i></div>
+  </div>
+  <p class="source mono">Ми постійно зростаємо. Точні цифри — у розділі <a href="prices/">Ціни ↗</a></p>
+</section>
+
+<section class="triad" id="triad">
+  <div class="triad__head">
+    <div class="label mono">Формула</div>
+    <h2 class="h2" data-split><span class="line">Три складові</span><span class="line"><em>ефективності</em></span></h2>
+    <p class="lead">Правильна локація, правильна аудиторія і правильний меседж — разом вони перетворюють рекламний носій на джерело корисної інформації.</p>
+  </div>
+  <div class="triad__cards">
+    <a class="tri" href="#ch-location" data-cursor="Далі"><span class="tri__n mono">01</span><span class="tri__ill"><img src="assets/ill/c-location.webp" alt=""></span><b>Локація</b><span>Усі ключові ритейл-формати країни</span></a>
+    <span class="tri__op" aria-hidden="true">+</span>
+    <a class="tri" href="#ch-audience" data-cursor="Далі"><span class="tri__n mono">02</span><span class="tri__ill"><img src="assets/ill/c-audience.webp" alt=""></span><b>Аудиторія</b><span>Платоспроможна, економічно активна</span></a>
+    <span class="tri__op" aria-hidden="true">+</span>
+    <a class="tri" href="#ch-message" data-cursor="Далі"><span class="tri__n mono">03</span><span class="tri__ill"><img src="assets/ill/c-message.webp" alt=""></span><b>Меседж</b><span>Комунікація під кожного партнера</span></a>
+  </div>
+</section>
+
+<section class="chap" id="ch-location">
+  <div class="chap__head">
+    <div class="chap__tag mono"><span>01</span>Локація</div>
+    <div class="chap__ill" aria-hidden="true"><img src="assets/ill/c-location.webp" alt=""></div>
+    <h2 class="h2" data-split><span class="line">Правильна</span><span class="line"><em>локація</em></span></h2>
+    <div class="chap__text lead"><p>Ми представлені у <b>всіх ключових ритейл-форматах</b> країни: від великих ТРЦ до магазинів біля дому, від гіпермаркетів до сучасних АЗК, від фарм-ритейлу до найбільшого бізнес-парку України. Це місця, де щодня витрачають гроші та зустрічають тисячі брендів.</p><p>Довгострокова стратегія розвитку та тісна технічна інтеграція з партнерами створюють потужну синергію.</p><a class="btn btn--ghost" href="prices/" data-cursor="Ціни">Мережі й ціни <i class="hi" data-i="arrowR"></i></a></div>
+  </div>
+  <div class="offline offline--in">
+  <div class="offline__grid">
+    <div>
+      
+      <h3 class="h3">Офлайн ритейл домінує</h3>
+      <p class="lead">Попри зростання e-commerce, левова частка роздрібних продажів і надалі відбувається у фізичних магазинах. Саме там, біля полиці, каси й паливної колонки, ухвалюється рішення про покупку.</p>
+    </div>
+    <figure class="chart" id="offChart" aria-label="Частка офлайн-продажів у роздрібній торгівлі, 2021–2027">
+      <div class="chart__bars">
+        <div style="--v:82"><b>82%</b><i></i><span>2021</span></div>
+        <div style="--v:82"><b>82%</b><i></i><span>2022</span></div>
+        <div style="--v:81"><b>81%</b><i></i><span>2023</span></div>
+        <div style="--v:80"><b>80%</b><i></i><span>2024</span></div>
+        <div style="--v:79"><b>79%</b><i></i><span>2025</span></div>
+        <div style="--v:78" class="is-f"><b>78%</b><i></i><span>2026</span></div>
+        <div style="--v:77" class="is-f"><b>77%</b><i></i><span>2027</span></div>
+      </div>
+      <figcaption class="mono"><span><i class="dot dot--green"></i>Офлайн</span><span><i class="dot"></i>Онлайн</span><span>Insider Intelligence, Jan 2025 · 2026–2027 — прогноз</span></figcaption>
+    </figure>
+  </div>
+</div>
+</section>
+
+<section class="chap" id="ch-audience">
+  <div class="chap__head">
+    <div class="chap__tag mono"><span>02</span>Аудиторія</div>
+    <div class="chap__ill" aria-hidden="true"><img src="assets/ill/c-audience.webp" alt=""></div>
+    <h2 class="h2" data-split><span class="line">Правильна</span><span class="line"><em>аудиторія</em></span></h2>
+    <div class="chap__text lead"><p>Наш головний медіаактив — <b>платоспроможна та економічно активна аудиторія.</b></p></div>
+  </div>
+  <div class="aud4">
+    <div class="acell"><div class="ring" style="--p:90"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="90">0</span>%</div></div><p>аудиторія 21+</p></div>
+    <div class="acell"><div class="ring ring--indigo" style="--p:58"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="58">0</span>%</div></div><p>відвідувачі — чоловіки</p></div>
+    <div class="acell"><div class="ring ring--pink" style="--p:42"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="42">0</span>%</div></div><p>відвідувачі — жінки</p></div>
+    <div class="acell"><div class="ring ring--sky" style="--p:65"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="65">0</span>%</div></div><p>приїхали на авто</p></div>
+  </div>
+  <p class="chap__note">Це постійні споживачі з високими щоденними витратами: на ремонт і облаштування житла, декор, автотовари та паливо, техніку, одяг, продукти та інші товари для повсякденного комфорту.</p>
+</section>
+
+<section class="numbers" id="numbers">
+  <div class="label mono">Автовласники та увага</div>
+  <div class="bento">
+    <article class="cell cell--hero">
+      <span class="cell__ico"><i class="hi" data-i="fuel"></i></span>
+      <span class="mono cell__k">Автовласники</span>
+      <div class="big"><span data-count="17">0</span><small>млн+</small></div>
+      <p>водіїв щомісяця відвідують наші локації — це робить нас найбільшим каналом комунікації з автовласниками України.</p>
+      <div class="cell__road" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><b class="car c1"></b><b class="car c2"></b><b class="car c3"></b><b class="car c4"></b><b class="car c5"></b><b class="car c6"></b><b class="car c7"></b><b class="car c8"></b></div>
+    </article>
+    <article class="cell">
+      <span class="cell__ico"><i class="hi" data-i="car"></i></span>
+      <div class="ring" style="--p:85"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="85">0</span>%</div></div>
+      <p>користуються автомобілем кожен день</p>
+    </article>
+    <article class="cell">
+      <span class="cell__ico"><i class="hi" data-i="key"></i></span>
+      <div class="ring ring--indigo" style="--p:83"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="83">0</span>%</div></div>
+      <p>мають у власності автомобіль</p>
+    </article>
+    <article class="cell cell--dark">
+      <span class="cell__ico"><i class="hi" data-i="focus"></i></span>
+      <span class="mono cell__k">Помітність</span>
+      <div class="ring ring--pink ring--k" style="--p:56"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="56">0</span>%</div></div>
+      <p>частка тих, хто фіксує увагу на носіях</p>
+    </article>
+    <article class="cell cell--indigo">
+      <span class="cell__ico"><i class="hi" data-i="eyeOpen"></i></span>
+      <span class="mono cell__k">Фіксація зору</span>
+      <div class="big big--s"><span data-count="7">0</span><small class="sp">сек</small></div>
+      <p>середній зоровий контакт з екраном</p>
+    </article>
+    <article class="cell cell--dark">
+      <span class="mono cell__k">Аудіо</span>
+      <div class="big big--s"><span data-count="81">0</span><small>%</small></div>
+      <p>добре чують внутрішнє радіо</p>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </article>
+    <article class="cell cell--wide">
+      <span class="cell__ico"><i class="hi" data-i="happy"></i></span>
+      <span class="mono cell__k">Дратівливість реклами</span>
+      <div class="big big--s">&lt;<span data-count="3">0</span><small>%</small></div>
+      <p>не перериває фільм і не закриває пів екрана смартфона — один із найнижчих показників дратівливості серед усіх медіа.</p>
+    </article>
+  </div>
+  <p class="source mono">Дані: Touchpoll Research (R&amp;B Group), 2037 респондентів, 2019–2020 · Eye-tracking: 128 респондентів</p>
+</section>
+
+<section class="chap" id="ch-message">
+  <div class="chap__head">
+    <div class="chap__tag mono"><span>03</span>Меседж</div>
+    <div class="chap__media"><div class="vfilm vfilm--live"><div class="vfilm__yt" data-yt="zM3MxViGCC4" style="background-image:url(assets/video/eye.webp)"></div><span class="vfilm__shade"></span><span class="vfilm__cap"><span class="mono"><span class="rec"></span> Eye-tracking · запис дослідження</span><b>ТЦ «Епіцентр К» та АЗК WOG і OKKO</b></span></div></div>
+    <h2 class="h2" data-split><span class="line">Правильний</span><span class="line"><em>меседж</em></span></h2>
+    <div class="chap__text lead"><p>Ми ретельно вивчаємо поведінку та уподобання аудиторії кожного партнера, аналізуючи маркетингову стратегію й корпоративну айдентику. Такий підхід дає змогу побудувати ефективну комунікацію бренду з відвідувачами і покращити їх досвід покупок.</p><p class="chap__quote"><b>Стратегічна задача</b> — трансформувати рекламний носій в джерело корисної і необхідної інформації.</p></div>
+  </div>
+  
+</section>
+
+<section class="eye" id="research">
+  <div class="eye__head">
+    <div>
+      <div class="label mono">Дослідження</div>
+      <h2 class="h2" data-split><span class="line">Несвідома взаємодія</span><span class="line"><em>аудиторії з медіаносіями</em></span></h2>
+    </div>
+    <div class="eye__about">
+      <p class="lead">Поведінковий аналіз провела Touchpoll (Research&amp;Branding): 128 респондентів — найбільша кількість учасників eye-tracking дослідження в ЄС. 2019–2020.</p>
+      <div class="eye__src"><img src="assets/rb-group.webp" alt="R&amp;B Group"><span class="mono">Touchpoll · Research&amp;Branding</span></div>
+    </div>
+  </div>
+  <div class="aud4 aud3">
+      <div class="acell">
+        <div class="ring ring--pink" style="--p:56"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="56">0</span>%</div></div>
+        <p>частка тих, хто фіксує увагу на носіях</p>
+      </div>
+      <div class="acell">
+        <div class="ring ring--indigo" style="--p:70"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="7">0</span><small class="sp">сек</small></div></div>
+        <p>середня фіксація зору на екрані</p>
+      </div>
+      <div class="acell">
+        <div class="ring " style="--p:81"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle cx="60" cy="60" r="52" class="ring__v"/></svg><div class="ring__n"><span data-count="81">0</span>%</div></div>
+        <p>добре чують внутрішнє радіо</p>
+      </div>
+  </div>
+  <div class="eye__film"><div class="vfilm vfilm--live"><div class="vfilm__yt" data-yt="zM3MxViGCC4" style="background-image:url(assets/video/eye.webp)"></div><span class="vfilm__shade"></span><span class="vfilm__cap"><span class="mono"><span class="rec"></span> Eye-tracking · запис дослідження</span><b>ТЦ «Епіцентр К» та АЗК WOG і OKKO</b></span></div></div>
+</section>
+
+<section class="role3" id="role">
+  <h2 class="h2 role3__h" data-split><span class="line">Яку роль відіграє інформація</span><span class="line"><em>на відеоекранах?</em></span></h2>
+  <div class="role3__grid">
+    <div class="role3__col role3__col--pos">
+      <figure class="chart role3__chart"><div class="chart__bars"><div style="--v:65"><b>65%</b><i></i></div></div></figure>
+      <h4 class="role3__t"><span class="role3__e" aria-hidden="true">😊</span>Позитивну</h4>
+      <ul class="bars role3__bars">
+          <li style="--v:34;--c:var(--green)"><span>Інформаційну</span><b>34%</b><i></i></li>
+          <li style="--v:17;--c:var(--yellow)"><span>Реклама / акції / знижки / ціни</span><b>17%</b><i></i></li>
+          <li style="--v:9;--c:var(--sky)"><span>Позитивну / привертає увагу / пізнавально</span><b>9%</b><i></i></li>
+          <li style="--v:5;--c:#9AA1FF"><span>Новини / погода / розваги / фон</span><b>5%</b><i></i></li>
+      </ul>
+    </div>
+    <div class="role3__col role3__col--neu">
+      <figure class="chart role3__chart"><div class="chart__bars"><div style="--v:33"><b>33%</b><i></i></div></div></figure>
+      <h4 class="role3__t"><span class="role3__e" aria-hidden="true">😐</span>Нейтральну</h4>
+      <ul class="bars role3__bars">
+          <li style="--v:30;--c:var(--indigo)"><span>Не звертають увагу / не відіграє ролі</span><b>30%</b><i></i></li>
+          <li style="--v:3;--c:#6b7280"><span>Важко відповісти</span><b>3%</b><i></i></li>
+      </ul>
+    </div>
+    <div class="role3__col role3__col--neg">
+      <figure class="chart role3__chart"><div class="chart__bars"><div style="--v:2"><b>2%</b><i></i></div></div></figure>
+      <h4 class="role3__t"><span class="role3__e" aria-hidden="true">😞</span>Негативну</h4>
+      <ul class="bars role3__bars">
+          <li style="--v:2;--c:var(--pink)"><span>Відволікає / дратує</span><b>2%</b><i></i></li>
+      </ul>
+    </div>
+  </div>
+  <p class="source mono">Touchpoll Research (R&amp;B Group), 2019–2020</p>
+</section>
+
+<section class="eye eye--look" id="look">
+  <div class="look__grid">
+    <div class="look__side">
+    <h2 class="h2" data-split><span class="line">Куди дивиться</span><span class="line"><em>покупець</em></span></h2>
+    <p class="lead">Камера eye-tracking фіксує погляд відвідувачів у ТЦ «Епіцентр К» та на АЗК WOG і OKKO. Теплові зони показують: екрани Retail DOOH притягують увагу навіть тоді, коли людина про них не думає.</p>
+      <div class="eye__thumbs" id="eyeThumbs"></div>
+      <div class="eye__actions">
+        <span class="mono eye__hint">Поводьте курсором по кадру — додайте свою теплову зону</span>
+      </div>
+    </div>
+    <div class="eye__stage">
+      <div class="eye__screen" id="eyeScreen">
+        <img id="eyeImg" src="assets/eye/01.webp" alt="Кадр eye-tracking дослідження з тепловою картою погляду">
+        <canvas id="heat"></canvas>
+        <div class="eye__scan"></div>
+        <div class="eye__lock" id="eyeLock"><i></i><i></i><i></i><i></i><span class="mono">Фокус уваги</span></div>
+        <div class="eye__hud mono"><span><span class="rec"></span> Eye-tracking · <span id="eyeN">01</span>/12</span><span>Фіксація <b id="fixT">0.0</b> сек</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cine cine--touch" id="cine">
+  <div class="cine__stage" aria-hidden="true">
+    <div class="cine__screen" id="cineScreen" data-cursor="Ефір">
+      <div class="cine__in">
+        <span class="cine__live mono"><i></i>Ефір</span>
+        <span class="cine__brand">Ваш бренд<br><em>тут</em></span>
+        <span class="cine__bar"><i></i></span>
+      </div>
+    </div>
+    <div class="cine__beam"></div>
+    <div class="cine__shelf"></div>
+  </div>
+  <div class="cine__ui">
+    <div class="label mono">Retail DOOH · у русі</div>
+    <h2 class="h2" data-split><span class="line">Світло, що веде</span><span class="line"><em>до полиці</em></span></h2>
+    <p class="lead">Екрани, радіо та програматик там, де щодня ухвалюють рішення про покупку: від ТРЦ і гіпермаркетів до АЗК і магазинів біля дому.</p>
+    <a class="btn btn--green" href="prices/" data-cursor="Ціни">Обрати мережі <i class="hi" data-i="arrowR"></i></a>
+  </div>
+</section>
+
+<section class="teasers" id="sections">
+  <div class="teasers__head">
+    <div class="label mono">Розділи</div>
+    <h2 class="h2" data-split><span class="line">Детальніше</span><span class="line">про <em>наші медіа</em></span></h2>
+  </div>
+  <div class="teasers__grid">
+    <a class="teaser teaser--wide" href="retail-dooh/" data-cursor="Відкрити">
+      <span class="teaser__n mono">02</span>
+      <span class="teaser__ill"><img src="assets/ill/w8.webp" alt="" loading="lazy"></span>
+      <span class="teaser__body"><b>Чому Retail DOOH</b><span>8 причин бути біля полиці: таргетинг, No Adblock, всепогодність, психологія покупця.</span></span>
+      <span class="teaser__go"><i class="hi" data-i="arrowUR"></i></span>
+    </a>
+    <a class="teaser" href="prices/" data-cursor="Відкрити">
+      <span class="teaser__n mono">04</span>
+      <span class="teaser__ill"><img src="assets/ill/t-prices.webp" alt="" loading="lazy"></span>
+      <span class="teaser__body"><b>Ціни та географія</b><span>11 мереж, прайси, презентації й карти охоплення по всій Україні.</span></span>
+      <span class="teaser__go"><i class="hi" data-i="arrowUR"></i></span>
+    </a>
+    <a class="teaser" href="home-media/" data-cursor="Відкрити">
+      <span class="teaser__n mono">05</span>
+      <span class="teaser__ill"><img src="assets/ill/c-message.webp" alt="" loading="lazy"></span>
+      <span class="teaser__body"><b>Медіа біля дому</b><span>Радіо + TV-дисплеї у магазинах біля дому: формула, переваги, мапа.</span></span>
+      <span class="teaser__go"><i class="hi" data-i="arrowUR"></i></span>
+    </a>
+    <a class="teaser" href="pdooh/" data-cursor="Відкрити">
+      <span class="teaser__n mono">06</span>
+      <span class="teaser__ill"><img src="assets/ill/t-pdooh.webp" alt="" loading="lazy"></span>
+      <span class="teaser__body"><b>pDOOH</b><span>Екран, що реагує на час, погоду, затори й соцмережі. 9 тригерів.</span></span>
+      <span class="teaser__go"><i class="hi" data-i="arrowUR"></i></span>
+    </a>
+    <a class="teaser" href="clients/" data-cursor="Відкрити">
+      <span class="teaser__n mono">03</span>
+      <span class="teaser__ill"><img src="assets/ill/c-audience.webp" alt="" loading="lazy"></span>
+      <span class="teaser__body"><b>Клієнти</b><span>Відеовідгуки Porsche, ICTV, OTP Bank, Maserati та 57+ брендів.</span></span>
+      <span class="teaser__go"><i class="hi" data-i="arrowUR"></i></span>
+    </a>
+    <a class="teaser" href="charity/" data-cursor="Відкрити">
+      <span class="teaser__n mono">07</span>
+      <span class="teaser__ill"><img src="assets/ill/t-charity.webp" alt="" loading="lazy"></span>
+      <span class="teaser__body"><b>Благодійність</b><span>Dobro.ua, сили оборони, кіберполіція: медіа, що допомагає.</span></span>
+      <span class="teaser__go"><i class="hi" data-i="arrowUR"></i></span>
+    </a>
+    <a class="teaser" href="blog/" data-cursor="Відкрити">
+      <span class="teaser__n mono">08</span>
+      <span class="teaser__ill"><img src="assets/ill/t-blog.webp" alt="" loading="lazy"></span>
+      <span class="teaser__body"><b>Блог та дослідження</b><span>Eye-tracking, Touchpoll, інтерв’ю та колонки CEO.</span></span>
+      <span class="teaser__go"><i class="hi" data-i="arrowUR"></i></span>
+    </a>
+  </div>
+</section>
+
+<section class="team" id="team">
+  <div class="label mono">Команда</div>
+  <div class="team__grid">
+    <article class="person person--light" style="--c:var(--green)"><div class="person__ph"><span class="person__aura"></span><img src="assets/team/01.webp?v=2" alt="Дмитро Смоланов" loading="lazy"><span class="person__talk" aria-hidden="true"><span class="person__say">Добрий день!</span></span></div><h3>Дмитро Смоланов</h3><p class="mono">CEO, Засновник</p></article>
+    <article class="person" style="--c:var(--indigo)"><div class="person__ph"><span class="person__aura"></span><img src="assets/team/02.webp" alt="Роман Шалагінов" loading="lazy"><span class="person__talk" aria-hidden="true"><span class="person__say">Добрий день!</span></span></div><h3>Роман Шалагінов</h3><p class="mono">Директор з продажів</p></article>
+    <article class="person" style="--c:var(--pink)"><div class="person__ph"><span class="person__aura"></span><img src="assets/team/03.webp" alt="Катерина Сергієнко" loading="lazy"><span class="person__talk" aria-hidden="true"><span class="person__say">Добрий день!</span></span></div><h3>Катерина Сергієнко</h3><p class="mono">Керівник медіапроєктів</p></article>
+  </div>
+</section>
+
+<section class="group" id="group">
+  <div class="label mono">Група компаній</div>
+  <div class="group__grid">
+    <div class="group__logo" id="iiLogo" data-src="assets/brand/ii-full.svg" aria-label="Identity Invest Group"></div>
+    <div class="group__text">
+      <h2 class="h2" data-split><span class="line"><em>Частина</em></span><span class="line">Identity Invest Group</span></h2>
+      <p class="lead">Провідний національний DOOH-оператор з понад 20-річним досвідом створення, управління та розвитку цифрових медіасистем у фізичному ритейлі. Retail DOOH — комерційне обличчя групи для брендів і агенцій.</p>
+      <ul class="group__list">
+        <li style="--c:var(--sky)"><b>Identity Tech</b><span>Інтеграція Digital Signage, консалтинг і техпідтримка</span></li>
+        <li style="--c:var(--indigo)"><b>Identity Softlab</b><span>Власні CMS і софт для Digital Signage — основа нашого pDOOH</span></li>
+        <li style="--c:var(--pink)"><b>Identity Studio</b><span>Креативний AV-продакшн для DOOH</span></li>
+        <li style="--c:var(--yellow)"><b>Identity Music</b><span>Персоналізований музичний ефір для ритейлу</span></li>
+      </ul>
+      <a href="https://www.ii-ua.com/" target="_blank" rel="noopener" class="btn btn--ghost" data-cursor="ii-ua.com">ii-ua.com <i class="hi" data-i="arrowUR"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="label mono">Контакти</div>
+  <h2 class="contact__title" data-split><span class="line">Ми обожнюємо</span><span class="line"><em>питання!</em></span></h2>
+  <div class="contact__grid">
+    <form class="form" id="form" novalidate>
+      <p class="lead">Залиште заявку — і ми разом знайдемо для вас найкращі рішення.</p>
+      <fieldset class="chips">
+        <legend class="mono">Що цікавить</legend>
+        <label><input type="checkbox" name="i" value="epicentr"><span>Епіцентр</span></label>
+        <label><input type="checkbox" name="i" value="azk"><span>АЗК · WOG / SOCAR</span></label>
+        <label><input type="checkbox" name="i" value="home"><span>Медіа біля дому</span></label>
+        <label><input type="checkbox" name="i" value="mall"><span>ТРЦ</span></label>
+        <label><input type="checkbox" name="i" value="pharma"><span>Аптеки</span></label>
+        <label><input type="checkbox" name="i" value="pdooh"><span>pDOOH</span></label>
+      </fieldset>
+      <div class="field"><input id="f-name" name="name" required placeholder=" " autocomplete="name"><label for="f-name">Ім'я</label></div>
+      <div class="field"><input id="f-company" name="company" placeholder=" " autocomplete="organization"><label for="f-company">Компанія</label></div>
+      <div class="field"><input id="f-phone" name="phone" type="tel" required placeholder=" " autocomplete="tel"><label for="f-phone">Телефон</label></div>
+      <div class="field"><input id="f-mail" name="email" type="email" placeholder=" " autocomplete="email"><label for="f-mail">Email</label></div>
+      <button class="btn btn--green btn--big" type="submit" data-cursor="Ок">Надіслати <i class="hi" data-i="arrowR"></i></button>
+      <div class="form__ok" role="status"><i class="hi" data-i="check"></i> <b>Дякуємо!</b> Ваші дані успішно надіслано.</div>
+    </form>
+    <div class="contact__info">
+      <div><span class="mono"><i class="hi" data-i="call"></i> Зручніше зателефонувати?</span><a href="tel:+380442297777" class="contact__tel">+38 044 229 7777</a><a href="tel:+380669019090" class="contact__tel contact__tel--s">+38 066 901 90 90</a></div>
+      <div><span class="mono"><i class="hi" data-i="pin"></i> Завітайте — ми поруч</span><p>ТОВ «Айдентіті Інвест»<br>UNIT.City Business Park, B10<br>Київ, Україна, 02000</p><a class="link" href="https://maps.google.com/?q=UNIT.City+B10+Kyiv" target="_blank" rel="noopener">Відкрити на мапі <i class="hi" data-i="arrowUR"></i></a></div>
+      <div class="socials"><a href="https://www.facebook.com/Identity.Invest/" target="_blank" rel="noopener"><i class="hi" data-i="facebook"></i>Facebook</a><a href="https://www.youtube.com/channel/UCQ1ktUl5tXXzhUx7k3jaCSg" target="_blank" rel="noopener"><i class="hi" data-i="youtube"></i>YouTube</a><a href="https://www.instagram.com/identity_invest_group/" target="_blank" rel="noopener"><i class="hi" data-i="instagram"></i>Instagram</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__logo" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="assets/brand/dooh-v.svg?v=1"><img src="assets/brand/dooh-h.svg?v=2" alt=""></picture></div>
+  <div class="foot__row mono">
+    <a href="https://www.ii-ua.com/" target="_blank" rel="noopener" class="foot__ii"><span>© Identity Invest Group</span></a>
+    <span class="foot__peace" aria-hidden="true"><img src="assets/hands/peace.webp?v=2" alt="" loading="lazy"></span>
+    <a href="https://retaildooh.media/politika-konfidenciynosti" target="_blank" rel="noopener">Політика конфіденційності</a>
+  </div>
+</footer>
+
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Відео" hidden>
+  <div class="vmodal__box"><div class="vmodal__frame" id="vmodalFrame"></div><a class="vmodal__ext mono" id="vmodalExt" href="#" target="_blank" rel="noopener" hidden>Відкрити в Google Drive ↗</a><button class="vmodal__close" aria-label="Закрити" data-cursor="Закрити"><i class="hi" data-i="close"></i></button></div>
+</div>
+
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Відео" hidden>
+  <div class="vmodal__box"><div class="vmodal__frame" id="vmodalFrame"></div><a class="vmodal__ext mono" id="vmodalExt" href="#" target="_blank" rel="noopener" hidden>Відкрити в Google Drive ↗</a><button class="vmodal__close" aria-label="Закрити" data-cursor="Закрити"><i class="hi" data-i="close"></i></button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js?v=72"></script>
+</body>
+</html>

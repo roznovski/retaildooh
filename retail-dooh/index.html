@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чому Retail DOOH — Retail DOOH</title>
+<meta name="description" content="Retail DOOH поєднує ритейл із цифровою рекламою поза домом. 8 причин бути біля полиці.">
+<meta name="theme-color" content="#030712">
+<link rel="icon" href="assets/brand/dooh-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=75">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }
+</script>
+<script>try{if(sessionStorage.rd3)document.documentElement.classList.add("no-loader")}catch(e){}</script>
+</head>
+<body class="is-loading" data-page="why">
+<div class="pt" aria-hidden="true"><div class="pt__in"><svg class="pt__mark" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg"><g class="pt__g"><path d="M26 15C29.4942 15 32.6079 16.6292 34.6228 19.1695C35.6413 18.8584 36.6926 18.6104 37.7752 18.4242C35.2834 14.5592 30.9406 12 26 12C18.268 12 12 18.268 12 26C12 30.9415 14.5601 35.285 18.4263 37.7766C18.6636 36.6625 18.922 35.6289 19.2142 34.6582C16.6484 32.6444 15 29.5147 15 26C15 19.9249 19.9249 15 26 15Z" fill="#5D67FB"/></g><g class="pt__g"><path d="M52 26C52 40.3594 40.3594 52 26 52C11.6406 52 0 40.3594 0 26C0 11.6406 11.6406 0 26 0C40.3594 0 52 11.6406 52 26ZM49 26C49 38.7025 38.7025 49 26 49C13.2975 49 3 38.7025 3 26C3 13.2975 13.2975 3 26 3C38.7025 3 49 13.2975 49 26Z" fill-rule="evenodd" clip-rule="evenodd" fill="#5D67FB"/></g><g class="pt__g"><path d="M26 6C34.2122 6 41.2683 10.9495 44.3481 18.0282C43.2177 17.9833 42.1121 17.9919 41.0329 18.0547C38.1805 12.6691 32.5188 9 26 9C16.6112 9 9 16.6112 9 26C9 32.5051 12.6538 38.1569 18.021 41.015C17.9577 42.3002 18.0357 43.4469 18.2774 44.4545C11.0659 41.4332 6 34.3082 6 26C6 14.9543 14.9543 6 26 6Z" fill="#76C048"/></g><g class="pt__g"><path d="M26 19C27.7935 19 29.4294 19.6745 30.668 20.7837C29.7126 21.2828 28.7948 21.8505 27.9164 22.4881C27.3474 22.1769 26.6943 22 26 22C23.7909 22 22 23.7909 22 26C22 26.6972 22.1784 27.3528 22.492 27.9235C21.8701 28.7702 21.313 29.6586 20.8147 30.6255L20.7895 30.6745C19.6769 29.4352 19 27.7966 19 26C19 22.134 22.134 19 26 19Z" fill="#76C048"/></g><g class="pt__g"><path d="M44.782 21.0525C37.456 20.643 31.5755 22.6273 27.2374 27.0171C23.9909 30.2995 22.4482 33.1232 21.2944 38.7165C20.1627 45.5534 22.576 45.9725 23.7633 45.9945C30.5094 46.1193 35.9661 44.1201 40.0546 39.9833C44.3927 35.5935 46.3523 29.644 45.9482 22.2311C45.9121 21.5952 45.4111 21.0875 44.782 21.0525ZM38.3068 38.2154C35.0643 41.4965 30.8264 43.2528 25.534 43.4758L33.0374 35.8832C33.5203 35.3955 33.5203 34.6031 33.0374 34.1153C32.5544 33.6276 31.7726 33.6276 31.2896 34.1153L23.7863 41.7079C24.0064 36.3526 25.7426 32.0644 28.9851 28.7833C32.5807 25.146 37.4001 23.3814 43.5237 23.5046C43.6453 29.7006 41.9025 34.5781 38.3068 38.2154Z" fill-rule="evenodd" clip-rule="evenodd" fill="#76C048"/></g><circle class="pt__spin" cx="26" cy="26" r="24.5"/></svg></div></div>
+
+<canvas id="gl" aria-hidden="true"></canvas>
+<div class="city-labels" id="cityLabels" aria-hidden="true"></div>
+<a href="#top" class="totop is-hidden" aria-label="Нагору" data-cursor="Нагору"><i class="hi" data-i="arrowR"></i></a>
+<div class="map-legend map-legend--fixed mono" id="mapLegend" aria-hidden="true"><span><i class="dot dot--green"></i>Хаби мереж</span><span><i class="dot"></i>Охоплення</span><span id="mapFocus">Фокус: вся Україна</span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="guides" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="progress" aria-hidden="true"><i id="progressBar"></i></div>
+
+<header class="nav">
+  <a href="./" class="nav__logo" aria-label="Retail DOOH — на головну"><img src="assets/brand/dooh-h.svg?v=2" alt="Retail DOOH" width="230" height="56"></a>
+  <nav class="nav__pill" aria-label="Розділи">
+    <a href="./">Головна</a>
+    <a href="retail-dooh/" class="is-active" aria-current="page">Чому Retail DOOH</a>
+    <a href="clients/">Клієнти</a>
+    <a href="prices/">Ціни</a>
+    <a href="home-media/">Медіа біля дому</a>
+    <a href="pdooh/">pDOOH</a>
+    <a href="charity/">Благодійність</a>
+    <a href="blog/">Блог</a>
+  </nav>
+  <a href="#contact" class="btn btn--ghost nav__cta" data-cursor="Написати"><span class="live-dot"></span>Обговорити кампанію</a>
+  <button class="nav__burger" aria-label="Меню" aria-expanded="false"><i></i><i></i></button>
+</header>
+<div class="menu" id="menu">
+  <a href="./">Головна</a><a href="retail-dooh/" class="is-active" aria-current="page">Чому Retail DOOH</a><a href="clients/">Клієнти</a><a href="prices/">Ціни</a><a href="home-media/">Медіа біля дому</a><a href="pdooh/">pDOOH</a><a href="charity/">Благодійність</a><a href="blog/">Блог</a><a href="#contact">Контакти</a>
+  <a class="menu__tel" href="tel:+380442297777">+38 044 229 7777</a>
+</div>
+
+<main id="top">
+
+<section class="phero" id="top-hero">
+  <div class="phero__meta mono"><a href="./">Retail DOOH</a><i>/</i><span>Чому Retail DOOH</span></div>
+  <h1 class="phero__title" data-split><span class="line">Чому</span><span class="line"><em>Retail DOOH</em></span></h1>
+  <div class="phero__row">
+    <p class="phero__lead">Цей термін поєднує ритейл із цифровою рекламою поза домом (Digital Out of Home). Щоб глибше зрозуміти специфіку нашого медіа, ознайомтеся з його перевагами.</p>
+    
+  </div>
+  <div class="phero__ill" aria-hidden="true"><img src="assets/ill/w8.webp" alt=""></div>
+  <div class="phero__scroll" aria-hidden="true"><i></i></div>
+</section>
+
+<section class="offline" id="offline">
+  <div class="offline__grid">
+    <div>
+      <div class="label mono">Ринок</div>
+      <h2 class="h2" data-split><span class="line">Офлайн ритейл</span><span class="line"><em>домінує</em></span></h2>
+      <p class="lead">Попри зростання e-commerce, левова частка роздрібних продажів і надалі відбувається у фізичних магазинах. Саме там, біля полиці, каси й паливної колонки, ухвалюється рішення про покупку.</p>
+    </div>
+    <figure class="chart" id="offChart" aria-label="Частка офлайн-продажів у роздрібній торгівлі, 2021–2027">
+      <div class="chart__bars">
+        <div style="--v:82"><b>82%</b><i></i><span>2021</span></div>
+        <div style="--v:82"><b>82%</b><i></i><span>2022</span></div>
+        <div style="--v:81"><b>81%</b><i></i><span>2023</span></div>
+        <div style="--v:80"><b>80%</b><i></i><span>2024</span></div>
+        <div style="--v:79"><b>79%</b><i></i><span>2025</span></div>
+        <div style="--v:78" class="is-f"><b>78%</b><i></i><span>2026</span></div>
+        <div style="--v:77" class="is-f"><b>77%</b><i></i><span>2027</span></div>
+      </div>
+      <figcaption class="mono"><span><i class="dot dot--green"></i>Офлайн</span><span><i class="dot"></i>Онлайн</span><span>Insider Intelligence, Jan 2025 · 2026–2027 — прогноз</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="why__pin">
+    <div class="why__head">
+      <div class="label mono">Переваги медіа</div>
+      <h2 class="h2" data-split><span class="line">8 причин</span><span class="line">бути <em>біля полиці</em></span></h2>
+      <div class="why__counter mono"><span id="whyIdx">01</span> / 08</div>
+    </div>
+    <div class="why__track" id="whyTrack"><article class="wcard" style="--c:var(--green)"><div class="wcard__n">01</div><div class="wcard__ill"><img src="assets/ill/w1.webp" alt="" loading="lazy"></div><h3>Найближче до споживача</h3><p>Переважна більшість (70–90 %) споживчих витрат у світі припадає на офлайн-ритейл. Тому брендам необхідно донести своє рекламне повідомлення якнайближче до потенційних покупців. Retail DOOH — це єдиний цифровий канал у фізичному просторі ритейлу, що скорочує відстань між товаром і клієнтом.</p></article><article class="wcard" style="--c:var(--indigo)"><div class="wcard__n">02</div><div class="wcard__ill"><img src="assets/ill/w2.webp" alt="" loading="lazy"></div><h3>Інтернет-медіа та омніканальність</h3><p>Retail DOOH — сучасне цифрове медіа, яке керується через інтернет, використовує хмарні обчислення та алгоритми і легко інтегрується з будь-якою онлайн-рекламою. Схожість цих медіа покращує активацію пам’яті та дає додатковий ROI вашій рекламній кампанії. Можливості нашого софту — у розділі <a href="pdooh/">pDOOH</a>.</p></article><article class="wcard" style="--c:var(--pink)"><div class="wcard__n">03</div><div class="wcard__ill"><img src="assets/ill/w3.webp" alt="" loading="lazy"></div><h3>Таргетинг</h3><p>Ритейл, маючи детальний портрет свого клієнта, надає унікальну можливість адресно націлювати бренд-комунікацію на конкретну аудиторію. На відміну від мас-маркетингу, Retail DOOH розміщує ваше повідомлення безпосередньо біля полиці з товаром або, у паливному ритейлі, звертається саме до власників авто та водіїв.</p></article><article class="wcard" style="--c:var(--sky)"><div class="wcard__n">04</div><div class="wcard__ill"><img src="assets/ill/w4.webp" alt="" loading="lazy"></div><h3>No Adblock, No Bot</h3><p>Внутрішнє радіо неможливо перемкнути або вимкнути, відеодисплеї встановлені в місцях очікування з максимальним трафіком і гарантовано монетизують увагу реальних споживачів у «режимі покупки». Більше про поведінковий аналіз і помітність — у <a href="blog/">Блозі</a>.</p></article><article class="wcard" style="--c:var(--yellow)"><div class="wcard__n">05</div><div class="wcard__ill"><img src="assets/ill/w5.webp" alt="" loading="lazy"></div><h3>Медіа без негативу</h3><p>Retail DOOH інформує та розважає, знижує невдоволення під час очікування, не зловживає політичною рекламою, не перериває улюблений фільм і не перекриває пів екрану смартфона. У наших медіапроєктах показник дратівливості рекламою — менше ніж 3 %.</p></article><article class="wcard" style="--c:var(--sky)"><div class="wcard__n">06</div><div class="wcard__ill"><img src="assets/ill/w6.webp" alt="" loading="lazy"></div><h3>Всепогодність</h3><p>Ефективність вуличних Out of Home-форматів залежить від сезонів, опадів і погоди. Retail DOOH набагато менш вибагливе медіа щодо пори року: сніг, дощ, сонце або вітер — ніщо не зіпсує ваш меседж.</p></article><article class="wcard" style="--c:var(--green)"><div class="wcard__n">07</div><div class="wcard__ill"><img src="assets/ill/w7.webp" alt="" loading="lazy"></div><h3>Зручність, екологічність та ефективність</h3><p>Рекламу більше не треба друкувати, возити й міняти вручну, утилізувати папір, картон або пластик. Контент змінюється миттєво, в реальному часі, слідом за маркетинговою стратегією. Retail DOOH — без заперечень медіа майбутнього.</p></article><article class="wcard" style="--c:var(--indigo)"><div class="wcard__n">08</div><div class="wcard__ill"><img src="assets/ill/w8.webp" alt="" loading="lazy"></div><h3>Психологія</h3><p>Людині важливо бувати в групах зі спільними інтересами, відчувати речі на дотик і бачити всі відтінки кольорів — тому шопінг у фізичному просторі лишається важливою частиною життя. Динамічна картинка привертає увагу в рази сильніше за статичну й подовжує зоровий контакт із рекламою.</p></article><article class="wcard wcard--end"><img src="assets/brand/dooh-mark.svg" alt="" class="wcard__mark"><p>Don't Print.</p><p>Go Green.</p><p><b>Go Digital!</b></p></article>
+    </div>
+  </div>
+</section>
+
+<section class="kinetic" aria-label="Місія">
+  <div class="kinetic__row" data-dir="-1"><span>Don't Print ✦ Go Green ✦ Go Digital ✦ Don't Print ✦ Go Green ✦ Go Digital ✦</span></div>
+  <div class="kinetic__row kinetic__row--out" data-dir="1"><span>Медіа майбутнього ✦ Медіа майбутнього ✦ Медіа майбутнього ✦</span></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="label mono">Контакти</div>
+  <h2 class="contact__title" data-split><span class="line">Ми обожнюємо</span><span class="line"><em>питання!</em></span></h2>
+  <div class="contact__grid">
+    <form class="form" id="form" novalidate>
+      <p class="lead">Залиште заявку — і ми разом знайдемо для вас найкращі рішення.</p>
+      <fieldset class="chips">
+        <legend class="mono">Що цікавить</legend>
+        <label><input type="checkbox" name="i" value="epicentr"><span>Епіцентр</span></label>
+        <label><input type="checkbox" name="i" value="azk"><span>АЗК · WOG / SOCAR</span></label>
+        <label><input type="checkbox" name="i" value="home"><span>Медіа біля дому</span></label>
+        <label><input type="checkbox" name="i" value="mall"><span>ТРЦ</span></label>
+        <label><input type="checkbox" name="i" value="pharma"><span>Аптеки</span></label>
+        <label><input type="checkbox" name="i" value="pdooh"><span>pDOOH</span></label>
+      </fieldset>
+      <div class="field"><input id="f-name" name="name" required placeholder=" " autocomplete="name"><label for="f-name">Ім'я</label></div>
+      <div class="field"><input id="f-company" name="company" placeholder=" " autocomplete="organization"><label for="f-company">Компанія</label></div>
+      <div class="field"><input id="f-phone" name="phone" type="tel" required placeholder=" " autocomplete="tel"><label for="f-phone">Телефон</label></div>
+      <div class="field"><input id="f-mail" name="email" type="email" placeholder=" " autocomplete="email"><label for="f-mail">Email</label></div>
+      <button class="btn btn--green btn--big" type="submit" data-cursor="Ок">Надіслати <i class="hi" data-i="arrowR"></i></button>
+      <div class="form__ok" role="status"><i class="hi" data-i="check"></i> <b>Дякуємо!</b> Ваші дані успішно надіслано.</div>
+    </form>
+    <div class="contact__info">
+      <div><span class="mono"><i class="hi" data-i="call"></i> Зручніше зателефонувати?</span><a href="tel:+380442297777" class="contact__tel">+38 044 229 7777</a><a href="tel:+380669019090" class="contact__tel contact__tel--s">+38 066 901 90 90</a></div>
+      <div><span class="mono"><i class="hi" data-i="pin"></i> Завітайте — ми поруч</span><p>ТОВ «Айдентіті Інвест»<br>UNIT.City Business Park, B10<br>Київ, Україна, 02000</p><a class="link" href="https://maps.google.com/?q=UNIT.City+B10+Kyiv" target="_blank" rel="noopener">Відкрити на мапі <i class="hi" data-i="arrowUR"></i></a></div>
+      <div class="socials"><a href="https://www.facebook.com/Identity.Invest/" target="_blank" rel="noopener"><i class="hi" data-i="facebook"></i>Facebook</a><a href="https://www.youtube.com/channel/UCQ1ktUl5tXXzhUx7k3jaCSg" target="_blank" rel="noopener"><i class="hi" data-i="youtube"></i>YouTube</a><a href="https://www.instagram.com/identity_invest_group/" target="_blank" rel="noopener"><i class="hi" data-i="instagram"></i>Instagram</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__logo" aria-hidden="true"><picture><source media="(max-width: 860px)" srcset="assets/brand/dooh-v.svg?v=1"><img src="assets/brand/dooh-h.svg?v=2" alt=""></picture></div>
+  <div class="foot__row mono">
+    <a href="https://www.ii-ua.com/" target="_blank" rel="noopener" class="foot__ii"><span>© Identity Invest Group</span></a>
+    <span class="foot__peace" aria-hidden="true"><img src="assets/hands/peace.webp?v=2" alt="" loading="lazy"></span>
+    <a href="https://retaildooh.media/politika-konfidenciynosti" target="_blank" rel="noopener">Політика конфіденційності</a>
+  </div>
+</footer>
+
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Відео" hidden>
+  <div class="vmodal__box"><div class="vmodal__frame" id="vmodalFrame"></div><a class="vmodal__ext mono" id="vmodalExt" href="#" target="_blank" rel="noopener" hidden>Відкрити в Google Drive ↗</a><button class="vmodal__close" aria-label="Закрити" data-cursor="Закрити"><i class="hi" data-i="close"></i></button></div>
+</div>
+
+<div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="Відео" hidden>
+  <div class="vmodal__box"><div class="vmodal__frame" id="vmodalFrame"></div><a class="vmodal__ext mono" id="vmodalExt" href="#" target="_blank" rel="noopener" hidden>Відкрити в Google Drive ↗</a><button class="vmodal__close" aria-label="Закрити" data-cursor="Закрити"><i class="hi" data-i="close"></i></button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script type="module" src="main.js?v=72"></script>
+</body>
+</html>
